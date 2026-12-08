@@ -6,7 +6,9 @@ class newCollectiveAnomalyDetector:
         self.method = method
         self.multiplier = multiplier
         self.window_size= window_size
-        self.baseline_window = window_size * 7 # time of 7 lates moving window
+        self.baseline_window = baseline_window
+        if window_size < 2 or baseline_window < 2:
+            raise ValueError('window_size and baseline_window must be at least two')
 
     def detect(self, series):
 
