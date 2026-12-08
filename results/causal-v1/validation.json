@@ -1,0 +1,10 @@
+{
+  "regression_tests_passed": 8,
+  "original_roi_values_matching_thesis_at_2dp": 32,
+  "input_hashes_unchanged": true,
+  "strictly_delayed_orders": true,
+  "nonnegative_cash_and_shares": true,
+  "causal_strategy_cost_allocation_runs": 96,
+  "repeat_csv_and_latex_byte_identical": true,
+  "latex_compilation": "success (Tectonic)"
+}
