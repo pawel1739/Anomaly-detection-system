@@ -1,0 +1,40 @@
+{
+  "source_revision": "bfffd73b43924f44207e1c92955c14caeaae05d7",
+  "config": {
+    "point_window": 7,
+    "group_window": 7,
+    "baseline_window": 49,
+    "context_window": 50,
+    "train_window": 49,
+    "min_train": 20,
+    "neighbours": 10,
+    "contamination": 0.1,
+    "eps": 0.2,
+    "context_eps": 0.4,
+    "min_samples": 15
+  },
+  "python": "3.12.16",
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.8.0",
+    "exchange-calendars": "4.13.1",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0"
+  },
+  "input_sha256": {
+    "intel_data.csv": "500f01a5fbd302b8e6b931782e066938cff9d745340388d6947e7862cbb3a0b2",
+    "intel_labeling_dataset.csv": "fc462d2a8201d74a88ff25303ee0b6cbb6a10b3bb0eb4195c812b8597ee8aa61",
+    "intel_expert_labeling_dataset.csv": "7b125eb8e7a819dcf8e3a3336efa9b847b4c8fc1e4f09d9d5462b5d9ff0d965c"
+  },
+  "runner_sha256": "14fad5d74c869edb37b8efc5e8f06c57cbfaaced3d9e576a4850fad72c4f001f",
+  "input_rows": 140,
+  "weekend_rows": 40,
+  "holiday_rows": 3,
+  "session_rows": 97,
+  "evaluation_rows": 26,
+  "evaluation_start": "2026-09-25",
+  "evaluation_end": "2026-10-30",
+  "raw_vendor_data_verified": false,
+  "randomness": "none; single numerical thread"
+}
