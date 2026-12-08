@@ -1,3 +1,49 @@
+# Reproducible causal reanalysis (December 2026)
+
+The default `program/newmain.py` now runs a deterministic offline analysis.
+Use Python 3.12 and the lightweight experiment dependencies; InfluxDB,
+TensorFlow, SHAP and external market downloads are **not** required.
+
+```bash
+python -m pip install -r experiments/requirements.txt
+python experiments/reproduce.py --self-test --output results/causal-v1
+# Equivalent default entry point:
+python program/newmain.py --output results/causal-v1
+cd results/causal-v1
+pdflatex -interaction=nonstopmode -halt-on-error report.tex
+pdflatex -interaction=nonstopmode -halt-on-error report.tex
+```
+
+The runner recalculates the saved-label metrics and the 32 original trading
+results, then regenerates all twelve detectors using observed US market
+sessions and past-only training. Missing warm-up predictions remain missing.
+Collective signals are dated at detection, with no retrospective backfilling.
+Trading orders execute at the following session close; fees/slippage are
+sensitivity assumptions. All detectors use one common evaluation interval.
+Training-window sensitivity uses 30/49/70 prior sessions. The original CSVs
+are immutable inputs; every generated artifact goes into the output directory.
+The report and manifest specify assumptions and per-file SHA256 hashes.
+
+**Important limits:** the export has only 140 calendar-day rows, not the full
+pre-period history. Exchange-calendar filtering removes 40 weekend rows and
+three weekday closures, leaving 97 observed session rows. SMA50 and model
+warm-up further shorten evaluation. Original vendor provenance is unverified.
+Existing expert labels were created with the earlier charts; session filtering
+does not independently validate them. Report agreement with those labels,
+not universal accuracy or proven investment profitability. No parameters are
+selected by the rerun's test-label agreement or ROI.
+
+The historical density detector classes and `TradingSimulation1/2` are retained
+for retrospective analysis and faithful saved-label recalculation. They are
+**not** the causal implementation. Use `experiments/reproduce.py` for causal
+signals and `backtest` for delayed, cost-aware execution. The compatibility
+preprocessor no longer interpolates calendar days, and the collective
+statistical constructor now honours its `baseline_window` argument.
+
+---
+
+## Historical project documentation
+
 # Stock Market Anomaly Detection System
 
 A time-series data analysis and anomaly detection system designed for financial instruments. The project evaluates and compares the effectiveness of four algorithms across two major anomaly detection paradigms: **statistical methods** (Z-score, IQR) and **distance-based methods** (LOF, DBSCAN).
@@ -68,14 +114,14 @@ The project follows a modular architecture where each component handles a specif
 
 4. Create a `.env` file in the root directory and configure your InfluxDB instance credentials (get your token on `http://localhost:8086`):
    ```env
-   INFLUXDB_TOKEN=your_generated_token
+   INFLUX_TOKEN=your_generated_token
    ```
 
 5. Run the application on many difrent tasks:
    ```bash
    python3 program/newmain.py
    
-   python3 rogram/confiusionmatrix.py
+   python3 program/confiusionmatrix.py
    
    python3 program/stockmain.py
    ```
