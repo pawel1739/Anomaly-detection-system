@@ -7,7 +7,8 @@ class newDataPreprocessor:
 
     # Intrerpolating data
     def interpolateData(self, df):
-        print("[INFO] Interpolating data...")
-        df = df.asfreq('D')
-        df.interpolate(method='linear', inplace=True)
-        return df
+        # Kept for API compatibility: preserve observed session bars. Inserting
+        # calendar days fabricates tradable prices and leaks future endpoints.
+        if df.index.has_duplicates or not df.index.is_monotonic_increasing:
+            raise ValueError('Price dates must be unique and sorted')
+        return df.copy()
